@@ -1,12 +1,27 @@
 # Long Tail Lens — Solana Token Due-Diligence Agent
 
-**Long Tail: AI Agents with CoinGecko Data** — AI Agents track, via Superteam Earn.
-Deadline: 15 Dec 2026 23:59 UTC. Built 1–15 Dec 2026, new project.
-
 Paste a ticker or a Solana mint address; the agent pulls live market data,
 scores risk, lists red flags and liquidity pools, and writes a plain-English
 memo where every figure links to its data source. No invented prices — if the
 API is unavailable or a field is missing, the app says so.
+
+Built for anyone who wants five minutes of due diligence before touching a
+Solana token — from well-known memecoins to long-tail tokens almost nobody
+is watching.
+
+## What it does
+
+- **Live market data** — price, 24h/7d change, market cap, 24h volume, from
+  CoinGecko, plus on-chain pools and liquidity from GeckoTerminal.
+- **Risk score 0–100** — a mechanical score from the data in front of it
+  (liquidity, market cap, trading activity), not from a token's reputation.
+- **Red flags in plain English** — thin liquidity, small market cap,
+  unverified mint/freeze authority, and more.
+- **Sourced memo** — a short report on the token where every figure links
+  back to its source.
+- **Wallet connect** — connect Phantom to save tokens to a watchlist
+  (stored in your browser only) and to sign a memo attestation — an
+  off-chain message signature, no transaction, no fee, no SOL needed.
 
 ## Run
 
@@ -67,7 +82,7 @@ Data by CoinGecko — https://www.coingecko.com
   `Long Tail Lens memo reviewed: {SYMBOL} risk {score}/100 at {ISO date}`
   with Phantom `signMessage` and verifies it locally with tweetnacl/bs58.
   **Off-chain only — no transaction, no fee, no SOL needed, nothing is
-  written on chain.** Wired into the main dashboard 2026-12-10
+  written on chain.** Wired into the main dashboard
   (`components/MemoAttestation.tsx`, via `WalletSlot`): after analysing a
   token, the attestation button appears under the watchlist for that token.
   The same demo also remains on the `/wallet-test` harness page.
@@ -86,18 +101,16 @@ mintAuthority, freezeAuthority, analyzedAt}`.
 
 ## Screenshots
 
-Pending — no screenshots are included yet. No headless browser was
-available in the build environment: taking them via Playwright requires
-`npx playwright-core install chromium --with-deps`, which installs system
-packages and needs a user approval that timed out while the user was offline
-(09:55 Dhaka, 10 Dec 2026). Planned shots, to be taken from the live app at
-1920×1080 and saved under `public/screenshots/`:
-1. `01-dashboard.png` — landing page, search box, example chips.
-2. `02-bonk-result.png` — BONK analysis: token card, risk gauge 0/100, pools.
-3. `03-long-tail-result.png` — Barking Puppy by contract address, red flags.
-4. `04-wallet-watchlist.png` — Phantom connected, watchlist with a saved token.
-Capture steps are in `DEMO_SCRIPT.md`. A browser-capable agent can take
-these; do not fabricate screenshots.
+Captured 2026-12-10 from the live app at 1920×1080 (real captures, not mockups):
+
+1. `public/screenshots/01-dashboard.png` — landing page, search box, example chips.
+2. `public/screenshots/02-bonk-result.png` — BONK analysis: $0.000002, $167.07M market cap, $1.31M liquidity, risk 0/100.
+3. `public/screenshots/03-long-tail-result.png` — Barking Puppy by contract address: $0.002642, $2.57M market cap, $133.84K liquidity, risk 15/100, red flags.
+4. `public/screenshots/04-wallet-watchlist.png` — pools, sources, wallet/watchlist and memo-attestation section (Phantom not installed in the capture browser, so no wallet was connected and no token was saved — the attestation button is shown, not a completed signature).
+
+## Demo video
+
+`demo-video.mp4` — 1 min 53 s, 1920×1080, H.264 + AAC. Real screen recording of the app (SOL, BONK, Barking Puppy by contract address, memo, wallet section) with a human-like English voiceover and on-screen section captions, following `DEMO_SCRIPT.md`. No face, no live interview, no generated video. Narration audio on its own: `narration.mp3` (1 min 50 s). Note: the wallet section shows the connect/save flow, not a completed Phantom connection — Phantom was not installed in the capture browser.
 
 ## Known limitations
 
@@ -128,13 +141,8 @@ these; do not fabricate screenshots.
 - `docs/TEST_RESULTS.md` — live test results (SOL, BONK, Barking Puppy)
 - `docs/solana-wallet.md` — Solana integration guide
 
-## Submission checklist (for the owner, at submission time only)
+## Disclaimer
 
-- [ ] Superteam Earn account + submission at
-      https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data/
-- [ ] Public GitHub repo — this folder is prepared locally only, not pushed
-- [ ] Demo video ≤ 3 min, recorded from the live app per `DEMO_SCRIPT.md`
-- [ ] 2–4 screenshots in `public/screenshots/` (see above)
-- [ ] CoinGecko Analyst API key claimed by 12 Dec 23:59 UTC (needs the
-      owner's email — not included here)
-- [ ] Live demo link stays up during judging
+Long Tail Lens is a research tool, not financial advice. A low risk score
+does not mean a token is safe — always read the memo and do your own research
+before buying anything.

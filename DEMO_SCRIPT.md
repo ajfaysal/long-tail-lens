@@ -1,9 +1,7 @@
-# Demo Video Script — Long Tail: Solana Token Due-Diligence Agent
+# Demo Video Script — Long Tail Lens: Solana Token Due-Diligence Agent
 
 **Target length:** 3:00 (180 seconds)
 **Format:** Screen recording of the live app at `http://localhost:3000`, with voiceover.
-**Hackathon:** Long Tail — AI Agents with CoinGecko Data (Superteam Earn)
-**Track:** AI Agents
 **What to show, in order:** analyze SOL, then BONK, then a long-tail token; generate a risk
 memo; save a token to the wallet watchlist.
 
@@ -22,7 +20,7 @@ memo; save a token to the wallet watchlist.
 **Narration (approx. 30 s):**
 > "Solana has thousands of long-tail tokens — most of them you've never heard of, and
 > some of them are traps. Prices move fast, liquidity is thin, and the information you
-> need is scattered across five different sites. This is Long Tail: a due-diligence
+> need is scattered across five different sites. This is Long Tail Lens: a due-diligence
 > agent for Solana tokens. Type a ticker or a contract address, and it pulls live
 > market data from CoinGecko, checks the token onchain, and gives you a risk score
 > and a plain-English memo — before you ape in."
@@ -116,12 +114,11 @@ are already there. (The attestation is wired into the main dashboard
 **On screen:** Back to the landing page or the watchlist view.
 
 **Narration (approx. 30 s):**
-> "Long Tail is built on the CoinGecko API for market data and on Solana for the
+> "Long Tail Lens is built on the CoinGecko API for market data and on Solana for the
 > wallet connection, the local watchlist, and the optional off-chain memo
 > attestation — a message you sign with Phantom, verified locally, with no
-> transaction and no fee. It's open source — the repo and the live demo are linked below. Built for the Long Tail
-> hackathon, AI Agents track. Do your own research — and let the agent do the boring
-> part first."
+> transaction and no fee. It's open source — the repo and the live demo are linked below.
+> Do your own research — and let the agent do the boring part first."
 
 **On screen (end card, hold 5 s):** Project name, GitHub repo URL, live demo URL,
 "Data by CoinGecko".
